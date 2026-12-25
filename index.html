@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="DreamMotion AI — your private creative studio.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>DreamMotion AI</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="DreamMotion AI home">
+        <span class="brand-mark">✦</span><span>DreamMotion <em>AI</em></span>
+      </a>
+      <button class="icon-btn" id="settingsTop" aria-label="Open settings">⚙</button>
+    </header>
+
+    <main>
+      <section class="view active" id="createView">
+        <div class="hero">
+          <div class="eyebrow"><span class="pulse"></span> YOUR PRIVATE AI STUDIO</div>
+          <h1>Imagine it.<br><span class="gradient">Bring it to life.</span></h1>
+          <p class="sub">Create a video concept from a prompt or your own media.</p>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="Creation mode">
+          <button class="mode active" data-mode="text" role="tab" aria-selected="true">✧ Text to Video</button>
+          <button class="mode" data-mode="image" role="tab" aria-selected="false">▧ Image to Video</button>
+          <button class="mode" data-mode="video" role="tab" aria-selected="false">▶ Video to Video</button>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading"><div><span class="step">01</span><h2>Your idea</h2></div><span class="muted small">Be descriptive</span></div>
+          <label class="field-label" for="prompt">PROMPT</label>
+          <textarea id="prompt" rows="4" placeholder="A cinematic aerial shot of a quiet Kerala beach at golden hour, gentle waves, warm sunlight, realistic film look..."></textarea>
+          <div class="prompt-footer"><span id="promptCount">0 / 1200</span><button class="text-btn" id="clearPrompt">Clear</button></div>
+          <label class="field-label" for="negative">NEGATIVE PROMPT <span class="optional">· optional</span></label>
+          <input id="negative" type="text" placeholder="blurry, distorted details, text, watermark">
+        </section>
+
+        <section class="panel upload-panel" id="uploadPanel" hidden>
+          <div class="panel-heading"><div><span class="step">02</span><h2>Upload media</h2></div><span class="muted small">Stored in this browser preview</span></div>
+          <label class="upload-zone" for="mediaInput">
+            <span class="upload-icon">＋</span>
+            <strong>Choose a file</strong>
+            <span class="muted small" id="uploadHint">JPG, PNG or WEBP image</span>
+          </label>
+          <input id="mediaInput" type="file" accept="image/*" hidden>
+          <div id="mediaPreview" class="media-preview" hidden></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><div><span class="step">02</span><h2>Video settings</h2></div><span class="muted small">Choose your look</span></div>
+          <div class="settings-grid">
+            <div><label class="field-label" for="ratio">ASPECT RATIO</label><select id="ratio"><option value="9:16">9:16 · Portrait</option><option value="16:9">16:9 · Landscape</option><option value="1:1">1:1 · Square</option></select></div>
+            <div><label class="field-label" for="duration">DURATION</label><select id="duration"><option value="5">5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option></select></div>
+            <div><label class="field-label" for="quality">QUALITY</label><select id="quality"><option value="Standard">Standard</option><option value="High">High</option></select></div>
+            <div><label class="field-label" for="style">VISUAL STYLE</label><select id="style"><option>Cinematic</option><option>Photorealistic</option><option>Anime</option><option>3D Animation</option><option>Dreamlike</option><option>Documentary</option></select></div>
+          </div>
+        </section>
+
+        <div class="provider-note">
+          <span class="note-icon">ⓘ</span>
+          <div><strong>Free generation provider not connected</strong><p>This app is ready for prompts and media previews. It will not pretend to generate a video until a real free/self-hosted AI video engine is connected.</p></div>
+        </div>
+        <button class="generate-btn" id="generateBtn"><span>✦</span> Generate video <span class="btn-arrow">→</span></button>
+        <p class="fineprint">No paid API is configured. Your prompt stays in this browser.</p>
+      </section>
+
+      <section class="view" id="galleryView">
+        <div class="page-heading"><div class="eyebrow">YOUR WORKSPACE</div><h1>My <span class="gradient">Creations</span></h1><p class="sub">Your saved prompts and local media previews.</p></div>
+        <div class="gallery-toolbar"><span id="galleryCount">0 items</span><button class="text-btn" id="clearGallery">Clear history</button></div>
+        <div class="gallery-grid" id="galleryGrid"><div class="empty-state"><span>▧</span><strong>Your gallery is waiting</strong><p>Save a prompt from the Create tab to see it here.</p></div></div>
+      </section>
+
+      <section class="view" id="stylesView">
+        <div class="page-heading"><div class="eyebrow">GET INSPIRED</div><h1>Creative <span class="gradient">Styles</span></h1><p class="sub">Choose a visual direction for your next idea.</p></div>
+        <div class="style-grid" id="styleGrid">
+          <button class="style-card" data-style="Cinematic"><span class="style-art art-cinema">◉</span><strong>Cinematic</strong><small>Film-like lighting and camera</small></button>
+          <button class="style-card" data-style="Photorealistic"><span class="style-art art-photo">✧</span><strong>Photorealistic</strong><small>Natural, lifelike details</small></button>
+          <button class="style-card" data-style="Anime"><span class="style-art art-anime">✿</span><strong>Anime</strong><small>Illustrated motion aesthetic</small></button>
+          <button class="style-card" data-style="3D Animation"><span class="style-art art-3d">◇</span><strong>3D Animation</strong><small>Stylized dimensional scenes</small></button>
+          <button class="style-card" data-style="Dreamlike"><span class="style-art art-dream">☾</span><strong>Dreamlike</strong><small>Surreal and atmospheric</small></button>
+          <button class="style-card" data-style="Documentary"><span class="style-art art-doc">▤</span><strong>Documentary</strong><small>Grounded visual storytelling</small></button>
+        </div>
+      </section>
+
+      <section class="view" id="settingsView">
+        <div class="page-heading"><div class="eyebrow">PREFERENCES</div><h1>Studio <span class="gradient">Settings</span></h1><p class="sub">Private by default. Your creative space.</p></div>
+        <div class="panel setting-row"><div><strong>Private workspace</strong><p class="muted small">No public profile or social feed is included.</p></div><span class="status-pill">ON</span></div>
+        <div class="panel setting-row"><div><strong>Offline shell</strong><p class="muted small">The app interface can open after it has been cached.</p></div><span class="status-pill">READY</span></div>
+        <div class="panel"><div class="panel-heading"><div><span class="step">iOS</span><h2>Add to Home Screen</h2></div></div><ol class="howto"><li>Open the hosted app in <b>Safari</b>.</li><li>Tap the <b>Share</b> icon.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol></div>
+        <div class="panel"><div class="panel-heading"><div><span class="step">AI</span><h2>Generation provider</h2></div><span class="status-pill warning">NOT CONNECTED</span></div><p class="muted">A real text-to-video or image-to-video model needs a running inference service. This starter app does not include paid API calls or simulated results.</p></div>
+        <p class="version">DREAMMOTION AI · PRIVATE STUDIO · STARTER BUILD</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="createView"><span>✦</span><small>Create</small></button>
+      <button class="nav-item" data-view="galleryView"><span>▧</span><small>Creations</small></button>
+      <button class="nav-item" data-view="stylesView"><span>✧</span><small>Styles</small></button>
+      <button class="nav-item" data-view="settingsView"><span>⚙</span><small>Settings</small></button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
