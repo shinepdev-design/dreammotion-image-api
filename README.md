@@ -1,7 +1,7 @@
 # DreamMotion AI — private iPhone-first starter
 
 This is a static Progressive Web App starter. It includes:
-- Text-to-video, image-to-video and video-to-video interface modes
+- Prompt-to-image, text-to-video, image-to-video and video-to-video interface modes
 - Prompt and negative-prompt fields
 - Upload previews in the current browser session
 - Ratio, duration, quality and style selectors

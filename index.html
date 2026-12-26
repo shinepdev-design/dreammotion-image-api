@@ -24,11 +24,12 @@
         <div class="hero">
           <div class="eyebrow"><span class="pulse"></span> YOUR PRIVATE AI STUDIO</div>
           <h1>Imagine it.<br><span class="gradient">Bring it to life.</span></h1>
-          <p class="sub">Create a video concept from a prompt or your own media.</p>
+          <p class="sub">Create images or video concepts from a prompt or your own media.</p>
         </div>
 
         <div class="mode-tabs" role="tablist" aria-label="Creation mode">
-          <button class="mode active" data-mode="text" role="tab" aria-selected="true">✧ Text to Video</button>
+          <button class="mode active" data-mode="prompt-image" role="tab" aria-selected="true">✧ Prompt to Image</button>
+          <button class="mode" data-mode="text" role="tab" aria-selected="false">✦ Text to Video</button>
           <button class="mode" data-mode="image" role="tab" aria-selected="false">▧ Image to Video</button>
           <button class="mode" data-mode="video" role="tab" aria-selected="false">▶ Video to Video</button>
         </div>
@@ -54,10 +55,10 @@
         </section>
 
         <section class="panel">
-          <div class="panel-heading"><div><span class="step">02</span><h2>Video settings</h2></div><span class="muted small">Choose your look</span></div>
+          <div class="panel-heading"><div><span class="step">02</span><h2 id="settingsHeading">Image settings</h2></div><span class="muted small">Choose your look</span></div>
           <div class="settings-grid">
             <div><label class="field-label" for="ratio">ASPECT RATIO</label><select id="ratio"><option value="9:16">9:16 · Portrait</option><option value="16:9">16:9 · Landscape</option><option value="1:1">1:1 · Square</option></select></div>
-            <div><label class="field-label" for="duration">DURATION</label><select id="duration"><option value="5">5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option></select></div>
+            <div><label class="field-label" for="duration" id="durationLabel">DURATION</label><select id="duration"><option value="5">5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option></select></div>
             <div><label class="field-label" for="quality">QUALITY</label><select id="quality"><option value="Standard">Standard</option><option value="High">High</option></select></div>
             <div><label class="field-label" for="style">VISUAL STYLE</label><select id="style"><option>Cinematic</option><option>Photorealistic</option><option>Anime</option><option>3D Animation</option><option>Dreamlike</option><option>Documentary</option></select></div>
           </div>
@@ -65,9 +66,9 @@
 
         <div class="provider-note">
           <span class="note-icon">ⓘ</span>
-          <div><strong>Free generation provider not connected</strong><p>This app is ready for prompts and media previews. It will not pretend to generate a video until a real free/self-hosted AI video engine is connected.</p></div>
+          <div><strong>AI generation provider not connected</strong><p>This app is ready for prompts and media previews. It will not pretend to generate images or videos until a real AI model provider is connected.</p></div>
         </div>
-        <button class="generate-btn" id="generateBtn"><span>✦</span> Generate video <span class="btn-arrow">→</span></button>
+        <button class="generate-btn" id="generateBtn"><span>✦</span> Generate image <span class="btn-arrow">→</span></button>
         <p class="fineprint">No paid API is configured. Your prompt stays in this browser.</p>
       </section>
 
@@ -94,7 +95,7 @@
         <div class="panel setting-row"><div><strong>Private workspace</strong><p class="muted small">No public profile or social feed is included.</p></div><span class="status-pill">ON</span></div>
         <div class="panel setting-row"><div><strong>Offline shell</strong><p class="muted small">The app interface can open after it has been cached.</p></div><span class="status-pill">READY</span></div>
         <div class="panel"><div class="panel-heading"><div><span class="step">iOS</span><h2>Add to Home Screen</h2></div></div><ol class="howto"><li>Open the hosted app in <b>Safari</b>.</li><li>Tap the <b>Share</b> icon.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol></div>
-        <div class="panel"><div class="panel-heading"><div><span class="step">AI</span><h2>Generation provider</h2></div><span class="status-pill warning">NOT CONNECTED</span></div><p class="muted">A real text-to-video or image-to-video model needs a running inference service. This starter app does not include paid API calls or simulated results.</p></div>
+        <div class="panel"><div class="panel-heading"><div><span class="step">AI</span><h2>Generation provider</h2></div><span class="status-pill warning">NOT CONNECTED</span></div><p class="muted">A real text-to-image, text-to-video or image-to-video model needs a running inference service. This starter app does not include paid API calls or simulated results.</p></div>
         <p class="version">DREAMMOTION AI · PRIVATE STUDIO · STARTER BUILD</p>
       </section>
     </main>
