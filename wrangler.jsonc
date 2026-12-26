@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dreammotion-image-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-26",
+  "ai": {
+    "binding": "AI"
+  }
+}
