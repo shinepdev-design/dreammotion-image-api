@@ -31,7 +31,7 @@ $("#mediaInput").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f
 
   try {
     const response = await fetch(
-      "https://dreammotion-image-api.shinepdev.workers.dev/",
+   "https://api.shinepdev.workers.dev/"
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
