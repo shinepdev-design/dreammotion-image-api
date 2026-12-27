@@ -11,8 +11,66 @@ function setMode(next){mode=next;$$(".mode").forEach(b=>{const on=b.dataset.mode
 $$(".mode").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
 $("#prompt").addEventListener("input",()=>$("#promptCount").textContent=`${$("#prompt").value.length} / 1200`);
 $("#clearPrompt").addEventListener("click",()=>{$("#prompt").value="";$("#promptCount").textContent="0 / 1200"});
-$("#mediaInput").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;mediaFile=f;if(mediaUrl)URL.revokeObjectURL(mediaUrl);mediaUrl=URL.createObjectURL(f);const p=$("#mediaPreview");p.hidden=false;p.innerHTML="";const el=document.createElement(mode==="image"?"img":"video");el.src=mediaUrl;if(mode==="video")el.controls=true;p.append(el);const label=document.createElement("p");label.className="muted small";label.textContent=`${f.name} · ${(f.size/1024/1024).toFixed(1)} MB`;p.append(label)});
-$("#generateBtn").addEventListener("click",()=>{const prompt=$("#prompt").value.trim();if(!prompt){toast("Please enter a prompt first.");$("#prompt").focus();return}if((mode==="image"||mode==="video")&&!mediaFile){toast("Please upload a file for this mode.");return}toast("AI model is not connected yet. Saving your prompt instead.");const item={id:Date.now(),mode,prompt,negative:$("#negative").value,ratio:$("#ratio").value,duration:$("#duration").value,quality:$("#quality").value,style:$("#style").value,created:new Date().toISOString(),fileName:mediaFile?.name||null};const a=getHistory();a.unshift(item);saveHistory(a)});
+$("#mediaInput").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;mediaFile=f;if(mediaUrl)URL.revokeObjectURL(mediaUrl);mediaUrl=URL.createObjectURL(f);const p=$("#mediaPreview");p.hidden=false;p.innerHTML="";const el=document.createElement(mode==="image"?"img":"video");el.src=mediaUrl;if(mode==="video")el.controls=true;p.append(el);const label=document.createElement("p");label.className="muted small";label.textContent=`${f.name} · ${(f.size/1024/1024).toFixed(1)} MB`;p.append($("#generateBtn").addEventListener("click", async () => {
+  const prompt = $("#prompt").value.trim();
+
+  if (!prompt) {
+    toast("Please enter a prompt first.");
+    $("#prompt").focus();
+    return;
+  }
+
+  if (mode !== "prompt-image") {
+    toast("Image generation is currently enabled for Prompt to Image mode.");
+    return;
+  }
+
+  const btn = $("#generateBtn");
+  btn.disabled = true;
+  btn.textContent = "Generating image...";
+
+  try {
+    const response = await fetch(
+      "https://dreammotion-image-api.shinepdev.workers.dev/",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.image) {
+      throw new Error(result.error || "Image generation failed.");
+    }
+
+    const item = {
+      id: Date.now(),
+      mode,
+      prompt,
+      image: result.image,
+      negative: $("#negative").value,
+      ratio: $("#ratio").value,
+      duration: $("#duration").value,
+      quality: $("#quality").value,
+      style: $("#style").value,
+      created: new Date().toISOString(),
+      fileName: null
+    };
+
+    const a = getHistory();
+    a.unshift(item);
+    saveHistory(a);
+    toast("Image generated successfully!");
+
+  } catch (error) {
+    toast(error.message || "Image generation failed.");
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<span>✦</span> Generate image <span class="btn-arrow">→</span>';
+  }
+});
 function renderGallery(){const items=getHistory();$("#galleryCount").textContent=`${items.length} ${items.length===1?"item":"items"}`;const g=$("#galleryGrid");g.innerHTML="";if(!items.length){g.innerHTML='<div class="empty-state"><span>▧</span><strong>Your gallery is waiting</strong><p>Save a prompt from the Create tab to see it here.</p></div>';return}items.forEach(item=>{const card=document.createElement("article");card.className="creation-card";const thumb=document.createElement("div");thumb.className="creation-thumb";thumb.textContent=item.mode==="prompt-image"?"✧":item.mode==="text"?"✦":item.mode==="image"?"▧":"▶";const body=document.createElement("div");body.className="creation-body";const title=document.createElement("strong");const modeName=item.mode==="prompt-image"?"Prompt to Image":item.mode==="text"?"Text to Video":item.mode==="image"?"Image to Video":"Video to Video";title.textContent=`${modeName} · ${item.style}`;const p=document.createElement("p");p.textContent=item.prompt;const meta=document.createElement("p");meta.textContent=`${new Date(item.created).toLocaleString()} · Prompt saved (not generated)`;const actions=document.createElement("div");actions.className="creation-actions";const copy=document.createElement("button");copy.className="mini-btn";copy.textContent="Copy prompt";copy.onclick=()=>{navigator.clipboard?.writeText(item.prompt).then(()=>toast("Prompt copied."),()=>toast("Copy not available in this browser."))};const del=document.createElement("button");del.className="mini-btn";del.textContent="Delete";del.onclick=()=>saveHistory(getHistory().filter(x=>x.id!==item.id));actions.append(copy,del);body.append(title,p,meta,actions);card.append(thumb,body);g.append(card)})}
 $("#clearGallery").addEventListener("click",()=>{if(confirm("Clear all saved prompt history?"))saveHistory([])});
 $$(".style-card").forEach(b=>b.addEventListener("click",()=>{const s=b.dataset.style;$("#style").value=s;showView("createView");toast(`${s} style selected.`)}));
