@@ -11,7 +11,8 @@ function setMode(next){mode=next;$$(".mode").forEach(b=>{const on=b.dataset.mode
 $$(".mode").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
 $("#prompt").addEventListener("input",()=>$("#promptCount").textContent=`${$("#prompt").value.length} / 1200`);
 $("#clearPrompt").addEventListener("click",()=>{$("#prompt").value="";$("#promptCount").textContent="0 / 1200"});
-$("#mediaInput").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;mediaFile=f;if(mediaUrl)URL.revokeObjectURL(mediaUrl);mediaUrl=URL.createObjectURL(f);const p=$("#mediaPreview");p.hidden=false;p.innerHTML="";const el=document.createElement(mode==="image"?"img":"video");el.src=mediaUrl;if(mode==="video")el.controls=true;p.append(el);const label=document.createElement("p");label.className="muted small";label.textContent=`${f.name} · ${(f.size/1024/1024).toFixed(1)} MB`;p.append($("#generateBtn").addEventListener("click", async () => {
+$("#mediaInput").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;mediaFile=f;if(mediaUrl)URL.revokeObjectURL(mediaUrl);mediaUrl=URL.createObjectURL(f);const p=$("#mediaPreview");p.hidden=false;p.innerHTML="";const el=document.createElement(mode==="image"?"img":"video");el.src=mediaUrl;if(mode==="video")el.controls=true;p.append(el);const label=document.createElement("p");label.className="muted small";label.textContent=`${f.name} · ${(f.size/1024/1024).toFixed(1)} MB`});
+$("#generateBtn").addEventListener("click", async () => {
   const prompt = $("#prompt").value.trim();
 
   if (!prompt) {
